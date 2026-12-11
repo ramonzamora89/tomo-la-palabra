@@ -6,6 +6,7 @@ import type { DocImage } from "./downloadImages";
 import type { VideoCorto } from "../../../lib/videosCortos";
 import { extractYoutubeVideoId, todayInGuatemala } from "./slug";
 import { resolveCategoria } from "../../../content/taxonomy/categorias";
+import { separarParrafos } from "./separarParrafos";
 
 /** "Sí", "si", "SÍ.", "x"… — anything else (empty, "no") is a no. */
 function isAffirmative(text: string | undefined): boolean {
@@ -99,7 +100,7 @@ export function generateMdxFile(params: {
   }
 
   const transcripcion = (sections.transcripcion ?? "").trim();
-  let body = `${sections.cuerpo ?? ""}\n`;
+  let body = `${separarParrafos(sections.cuerpo ?? "")}\n`;
   if (gallery.length > 0) body += `\n<Galeria />\n`;
   if (transcripcion) body += `\n<TranscriptToggle>\n${transcripcion}\n</TranscriptToggle>\n`;
 

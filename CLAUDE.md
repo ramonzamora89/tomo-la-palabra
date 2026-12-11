@@ -82,7 +82,7 @@ Estilo Título 1 o 2; se comparan sin tildes ni mayúsculas. Todo lo que está a
 | Sobre el autor (Sobre la autora) | `authorBio` | Solo se muestra en Voces |
 | Destacada (Destacado) | `featured` | "sí"/"si"/"x" → `true`. La nota principal de la portada es la más reciente marcada; si ninguna, la última publicada |
 | Entradilla | `dek` | También meta description y OG |
-| Cuerpo | cuerpo del `.mdx` | Markdown |
+| Cuerpo | cuerpo del `.mdx` | Markdown. Cada párrafo del Doc es un párrafo aunque no haya renglón vacío entre ellos (`separarParrafos.ts`; hasta dic-2026 salían pegados en un bloque), salvo ítems de lista y filas de tabla |
 | Imágenes | `coverImage`, `images` | El texto se ignora; las fotos pueden estar en cualquier parte del Doc |
 | Tags | `tags` | Separados por comas, en minúsculas |
 | YouTube URL | `youtubeUrl`, `youtubeVideoId` | "(pendiente)" o vacío → sin video |
